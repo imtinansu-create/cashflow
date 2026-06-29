@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق جمعية الأخوات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+body { font-family: 'Tajawal', sans-serif; }
+</style>
+</head>
+<body class="bg-amber-50/40 text-gray-800 min-h-screen pb-12">
+
+<!-- الهيدر الخاص بجمعية الأخوات -->
+<header class="bg-gradient-to-r line-gradient from-emerald-600 to-teal-700 text-white shadow-lg p-6 mb-8 text-center rounded-b-3xl">
+<h1 class="text-2xl font-bold">🌸  جمعية الأخوات 🌸</h1>
+<p class="text-xs opacity-90 mt-2">تأسست عام 2018 - جعلها الله جمعية خير وبركة</p>
+<p class="text-xs mt-1 bg-emerald-800/50 inline-block px-3 py-1 rounded-full">تحت إدارة رئيسة الجمعية: نورة</p>
+</header>
+<!-- شروط الجمعية (دستور الصندوق) -->
+<section class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-100 mb-8">
+<h3 class="font-bold text-emerald-700 mb-3 flex items-center gap-2 text-base">📜 شروط وأحكام الجمعية الثابتة</h3>
+<ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
+<li>يلزم من الجميع الدفع شهرياً، وفي حال عدم الاستطاعة يسمح بمهلة لا تتجاوز <span class="font-bold text-emerald-600">4 أشهر</span>.</li>
+<li>يتم التسليف بإرضاء الجميع بمبلغ لا يتجاوز <span class="font-bold text-emerald-600">500 ريال</span> في الشهر (مستثنى منها الحالات الاستثنائية الموثقة).</li>
+<li>يتم إرجاع مبالغ التسليف خلال السنة بأقساط أو كاش.</li>
+<li>يتم صرف المبالغ فيما يخص مصلحة الجميع والفائدة للجميع.</li>
+</ul>
+</section>
+<main class="max-w-6xl mx-auto px-4">
+  <!-- الأزرار الرئيسية -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<a href="#revenues" class="bg-white p-4 rounded-xl shadow-sm border-r-4 border-emerald-500 text-center hover:shadow-md transition">
+<span class="block text-xl mb-1">💰</span>
+<span class="font-bold text-xs text-gray-700">الإيرادات</span>
+</a>
+<a href="#expenses" class="bg-white p-4 rounded-xl shadow-sm border-r-4 border-red-500 text-center hover:shadow-md transition">
+<span class="block text-xl mb-1">📉</span>
+<span class="font-bold text-xs text-gray-700">سجل المصروفات</span>
+</a>
+<a href="#loans" class="bg-white p-4 rounded-xl shadow-sm border-r-4 border-amber-500 text-center hover:shadow-md transition">
+<span class="block text-xl mb-1">🤝</span>
+<span class="font-bold text-xs text-gray-700">سلف</span>
+</a>
+<a href="#unpaid" class="bg-white p-4 rounded-xl shadow-sm border-r-4 border-indigo-500 text-center hover:shadow-md transition">
+<span class="block text-xl mb-1">⚠️</span>
+<span class="font-bold text-xs text-gray-700">الاستثمار</span>
+</a>
+</div>
+<section id="revenues" class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 mb-8 mt-8">
+
+<!-- عنوان القسم واختيار السنة والمجموع العام -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-gray-100">
+<div>
+<h2 class="text-lg font-bold text-emerald-600 flex items-center gap-2">💰 إيرادات  الأخوات</h2>
+<p class="text-xs text-gray-500 mt-1">تتبع الدفع الشهري لجميع الأعضاء والتعديل الفوري حتى عام 2066</p>
+</div>
+
+<div class="flex items-center gap-4">
+<!-- قائمة اختيار سنة الاشتراك -->
+<div class="flex items-center gap-2">
+<label for="revYearSelect" class="text-xs font-bold text-gray-600">اختر سنة الجمعية:</label>
+<select id="revYearSelect" class="bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm rounded-xl font-bold p-2 focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer">
+<!-- سيتم توليد السنوات من 2018 إلى 2066 تلقائياً -->
+</select>
+</div>
+<!-- مربع إجمالي الجمعية للسنة باللون الأخضر -->
+<div class="bg-emerald-100 border border-emerald-200 rounded-xl p-3 text-center min-w-[150px] shadow-sm">
+<span class="block text-[10px] font-bold text-emerald-700 uppercase tracking-wider">إجمالي ميزانية السنة</span>
+<span id="revYearTotal" class="text-xl font-black text-emerald-800">0 ر.س</span>
+</div>
+</div>
+</div>
+
+<!-- جدول الاشتراكات المتفاعل -->
+<div class="overflow-x-auto rounded-xl border border-gray-200">
+<table class="w-full text-center border-collapse text-xs bg-white min-w-[1000px]">
+<thead class="bg-slate-800 text-white">
+<tr>
+<th class="p-3 text-right sticky right-0 bg-slate-800 z-10 w-28">الاسم</th>
+<th class="p-2">يناير</th>
+<th class="p-2">فبراير</th>
+<th class="p-2">مارس</th>
+<th class="p-2">ابريل</th>
+<th class="p-2">مايو</th>
+<th class="p-2">يونيو</th>
+<th class="p-2">يوليو</th>
+<th class="p-2">اغسطس</th>
+<th class="p-2">سبتمبر</th>
+<th class="p-2">اكتوبر</th>
+<th class="p-2">نوفمبر</th>
+<th class="p-2">ديسمبر</th>
+<th class="p-3 font-bold bg-emerald-700 text-white w-24">المجموع</th>
+</tr>
+</thead>
+<tbody id="revenueTableBody" class="divide-y divide-gray-100 font-medium">
+<!-- سيتم بناء الصفوف ديناميكياً بواسطة الجافاسكريبت -->
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- جافاسكريبت الذكي لإدارة بيانات الاشتراكات والحفظ التلقائي -->
+<script>
+const revYearSelect = document.getElementById('revYearSelect');
+const revenueTableBody = document.getElementById('revenueTableBody');
+const revYearTotalEl = document.getElementById('revYearTotal');
+
+const monthsArray = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const sistersNames = ["الدعم / حنان", "نسيله", "نورة", "زهور", "زلفي", "خلود", "أصايل"];
+
+// البيانات الافتراضية التاريخية المأخوذة من ملفكِ لتبدأ بها المنظومة
+const defaultHistoricalData = {
+2018: {
+"الدعم / حنان": { jan:0, feb:500, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:100, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نورة": { jan:100, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:1100, dec:100 },
+"خلود": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2019: {
+"الدعم / حنان": { jan:100, feb:100, mar:200, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:100, feb:100, mar:200, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نورة": { jan:100, feb:100, mar:100200, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:200, mar:0, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:100, mar:200, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2020: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نورة": { jan:100, feb:0, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:200, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:200, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:200, feb:100, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2021: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:100, mar:200, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"أصايل": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 }
+},
+2022: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2023: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:0, feb:200, mar:0, apr:100, may:100, jun:100, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"زلفي": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2024: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2025: {
+"الدعم / حنان": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زهور": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"زلفي": { jan:100, feb:200, mar:100, apr:100, may:100, jun:100, jul:100, aug:100, sep:100, oct:100, nov:100, dec:100 },
+"خلود": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:100, sep:100, oct:0, nov:0, dec:0 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+},
+2026: {
+"الدعم / حنان": { jan:100, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نسيله": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"نورة": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"زهور": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"زلفي": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"خلود": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 },
+"أصايل": { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 }
+}
+};
+
+// استدعاء البيانات المخزنة في المتصفح أو تهيئتها بالبيانات الأساسية
+const storageRevKey = 'SocietyApp_Revenues_Data';
+let savedRevData = JSON.parse(localStorage.getItem(storageRevKey)) || defaultHistoricalData;
+
+// 1. بناء قائمة السنوات من 2018 إلى 2066
+for (let year = 2018; year <= 2066; year++) {
+let option = document.createElement('option');
+option.value = year;
+option.textContent = year;
+if(year === 2026) option.selected = true; // جعل السنة الحالية افتراضية
+revYearSelect.appendChild(option);
+}
+
+// 2. دالة تحديث وعرض الجدول بناءً على السنة
+function renderRevenueTable() {
+const selectedYear = revYearSelect.value;
+revenueTableBody.innerHTML = '';
+
+// إذا كانت السنة جديدة ومفرغة، ننشئ لها هيكل بيانات فارغ للأخوات
+if (!savedRevData[selectedYear]) {
+savedRevData[selectedYear] = {};
+sistersNames.forEach(name => {
+savedRevData[selectedYear][name] = { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 };
+});
+}
+
+let grandTotal = 0;
+
+// بناء صفوف الأخوات
+sistersNames.forEach(name => {
+const sisterMonths = savedRevData[selectedYear][name] || { jan:0, feb:0, mar:0, apr:0, may:0, jun:0, jul:0, aug:0, sep:0, oct:0, nov:0, dec:0 };
+let sisterTotal = 0;
+
+let rowHTML = `<tr class="rev-row" data-name="${name}">
+<td class="p-3 text-right font-bold text-gray-700 bg-gray-50 border-l sticky right-0 z-10">${name}</td>`;
+
+monthsArray.forEach(month => {
+const val = sisterMonths[month] || 0;
+sisterTotal += parseFloat(val) || 0;
+
+rowHTML += `<td class="p-1">
+<input type="number" value="${val || ''}" placeholder="0"
+oninput="saveRevenueData()"
+data-month="${month}"
+class="rev-input w-16 p-1 text-center border border-gray-100 rounded focus:border-emerald-500 outline-none text-gray-800 font-semibold bg-gray-50/50 focus:bg-white transition text-xs">
+</td>`;
+});
+
+grandTotal += sisterTotal;
+rowHTML += `<td class="p-3 font-bold text-emerald-800 bg-emerald-50/50 text-center text-sm min-w-[90px]">${sisterTotal.toLocaleString('en-US')} ر.س</td></tr>`;
+
+revenueTableBody.insertAdjacentHTML('beforeend', rowHTML);
+});
+
+// تحديث المربع الأخضر بالإجمالي العام للسنة
+revYearTotalEl.textContent = grandTotal.toLocaleString('en-US') + ' ر.س';
+}
+
+// 3. دالة حفظ البيانات فوراً عند إدخال أي رقم وحساب المجاميع
+window.saveRevenueData = function() {
+const selectedYear = revYearSelect.value;
+const rows = document.querySelectorAll('.rev-row');
+
+rows.forEach(row => {
+const name = row.getAttribute('data-name');
+const inputs = row.querySelectorAll('.rev-input');
+
+if (!savedRevData[selectedYear]) savedRevData[selectedYear] = {};
+if (!savedRevData[selectedYear][name]) savedRevData[selectedYear][name] = {};
+
+inputs.forEach(input => {
+const month = input.getAttribute('data-month');
+const value = parseFloat(input.value) || 0;
+savedRevData[selectedYear][name][month] = value;
+});
+});
+
+localStorage.setItem(storageRevKey, JSON.stringify(savedRevData));
+// إعادة حساب الإجماليات وعرضها في عمود المجموع والمربع الأخضر
+let grandTotal = 0;
+rows.forEach(row => {
+const inputs = row.querySelectorAll('.rev-input');
+let sisterTotal = 0;
+inputs.forEach(input => { sisterTotal += parseFloat(input.value) || 0; });
+grandTotal += sisterTotal;
+row.querySelector('td:last-child').textContent = sisterTotal.toLocaleString('en-US') + ' ر.س';
+});
+revYearTotalEl.textContent = grandTotal.toLocaleString('en-US') + ' ر.س';
+};
+
+// تغيير الجدول تلقائياً عند تغيير مربع السنة
+revYearSelect.addEventListener('change', renderRevenueTable);
+
+// تشغيل العرض الافتراضي عند فتح الصفحة لأول مرة
+window.addEventListener('DOMContentLoaded', renderRevenueTable);
+</script>
+
+<section id="expenses" class="bg-white p-6 rounded-2xl shadow-sm border border-red-100 mb-8 mt-8">
+
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-gray-100">
+<div>
+<h2 class="text-lg font-bold text-red-600 flex items-center gap-2">💸 المصروفات</h2>
+<p class="text-xs text-gray-500 mt-1">إدارة المصروفات التاريخية والمستقبلية حتى عام 2066</p>
+</div>
+<div class="bg-red-50 border border-red-100 rounded-xl p-3 text-center min-w-[150px]">
+<span class="block text-[10px] font-bold text-red-500 uppercase tracking-wider">إجمالي المصروفات الكلي</span>
+<span id="grandTotalExpenses" class="text-xl font-black text-red-700">0 ر.س</span>
+</div>
+</div>
+
+<div class="mb-8">
+<h4 class="font-bold text-gray-700 text-sm mb-3 flex items-center gap-1">📁 أرشيف المصروفات التاريخية (غير قابلة للتعديل)</h4>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="bg-gray-50/50 p-4 rounded-xl border border-gray-100">
+<div class="flex justify-between items-center mb-2">
+<span class="font-bold text-xs text-gray-600">🗓️ مصروفات عام 2019</span>
+<span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded">المجموع: 7,307 ريال</span>
+</div>
+<div class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 text-[11px] bg-white">
+<table class="w-full text-right border-collapse">
+<thead class="bg-gray-100 sticky top-0 text-gray-600">
+<tr><th class="p-2 w-12">#</th><th class="p-2 w-20">المبلغ</th><th class="p-2">سبب الصرف</th></tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr><td class="p-2 text-gray-400">1</td><td class="p-2 font-bold text-red-600">200</td><td class="p-2">هدية لعيوش</td></tr>
+<tr><td class="p-2 text-gray-400">2</td><td class="p-2 font-bold text-red-600">2028</td><td class="p-2">تم صرف للكهرباء أهلي</td></tr>
+<tr><td class="p-2 text-gray-400">3</td><td class="p-2 font-bold text-red-600">300</td><td class="p-2">تم صرف لتنظيف بيت أهلي</td></tr>
+<tr><td class="p-2 text-gray-400">4</td><td class="p-2 font-bold text-red-600">1200</td><td class="p-2">صرف لسجاد أهلي وتحف</td></tr>
+<tr><td class="p-2 text-gray-400">5</td><td class="p-2 font-bold text-red-600">1000</td><td class="p-2">تم صرف لأبويه</td></tr>
+<tr><td class="p-2 text-gray-400">6</td><td class="p-2 font-bold text-red-600">95</td><td class="p-2">صرف لسعاد هدية من أصايل</td></tr>
+<tr><td class="p-2 text-gray-400">7</td><td class="p-2 font-bold text-red-600">250</td><td class="p-2">تم صرف هدية لسميرة</td></tr>
+<tr><td class="p-2 text-gray-400">8</td><td class="p-2 font-bold text-red-600">376</td><td class="p-2">تم صرف هدية لعامر</td></tr>
+<tr><td class="p-2 text-gray-400">9</td><td class="p-2 font-bold text-red-600">500</td><td class="p-2">صرف لميعاد</td></tr>
+<tr><td class="p-2 text-gray-400">10</td><td class="p-2 font-bold text-red-600">300</td><td class="p-2">تم صرف لنورة علي هدية</td></tr>
+<tr><td class="p-2 text-gray-400">11</td><td class="p-2 font-bold text-red-600">600</td><td class="p-2">تم صرف لأبويه</td></tr>
+<tr><td class="p-2 text-gray-400">12</td><td class="p-2 font-bold text-red-600">550</td><td class="p-2">صرف هدية لمشاعل وسعاد</td></tr>
+<tr><td class="p-2 text-gray-400">13</td><td class="p-2 font-bold text-red-600">50</td><td class="p-2">صرف لعيدية العمال</td></tr>
+<tr><td class="p-2 text-gray-400">14</td><td class="p-2 font-bold text-red-600">500</td><td class="p-2">صرفه لعمتي عزرة معونة</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="bg-gray-50/50 p-4 rounded-xl border border-gray-100 flex items-center justify-center text-center">
+<p class="text-xs text-gray-400 italic">باقي سنوات الأرشيف (2019 - 2025) جاهزة ومفرغة لتعبئتها لاحقاً ببياناتها التاريخية الثابتة في الكود عند الحاجة.</p>
+</div>
+</div>
+</div>
+
+<div class="border-t border-gray-100 pt-6">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+<div>
+<h4 class="font-bold text-rose-700 text-sm">🔮 جداول المصروفات المستقبلية (2026 إلى 2066)</h4>
+<p class="text-xs text-gray-500 mt-0.5">اختاري السنة، وسيظهر جدول مفرغ من 100 خانة يحفظ تلقائياً عند الكتابة.</p>
+</div>
+<div class="flex items-center gap-2">
+<label for="expenseYearSelect" class="text-xs font-bold text-gray-600">اختر السنة:</label>
+<select id="expenseYearSelect" class="bg-rose-50 border border-rose-200 text-rose-900 text-sm rounded-xl font-bold p-2 focus:ring-2 focus:ring-rose-500 outline-none cursor-pointer">
+</select>
+</div>
+</div>
+
+<div class="overflow-x-auto rounded-xl border border-gray-200">
+<div class="max-h-[450px] overflow-y-auto">
+<table class="w-full text-right border-collapse text-xs">
+<thead class="bg-slate-800 text-white sticky top-0 z-10">
+<tr>
+<th class="p-3 w-16 text-center">الرقم (#)</th>
+<th class="p-3 w-32 text-center">المبلغ (ر.س)</th>
+<th class="p-3 text-right">سبب الصرف</th>
+</tr>
+</thead>
+<tbody id="expenseTableBody" class="divide-y divide-gray-100 bg-white">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+const expenseYearSelect = document.getElementById('expenseYearSelect');
+const expenseTableBody = document.getElementById('expenseTableBody');
+const grandTotalExpensesEl = document.getElementById('grandTotalExpenses');
+
+// 1. توليد قائمة سنوات المصروفات (2026 - 2066)
+for (let year = 2026; year <= 2066; year++) {
+let option = document.createElement('option');
+option.value = year;
+option.textContent = year;
+expenseYearSelect.appendChild(option);
+}
+
+// مفتاح حفظ المصروفات في ذاكرة الجهاز
+const storageExpensesKey = 'SocietyApp_Expenses_Data';
+let savedExpensesData = JSON.parse(localStorage.getItem(storageExpensesKey)) || {};
+
+// الأرشيف الثابت (مجموع 2019 المعروف هو 7483)
+const archiveStaticTotal = 7483;
+
+// 2. دالة توليد الـ 100 سطر للجدول المستقبلية
+function generateExpenseRows() {
+expenseTableBody.innerHTML = '';
+for (let i = 1; i <= 100; i++) {
+const tr = document.createElement('tr');
+tr.className = 'expense-row';
+if (i % 2 === 0) tr.classList.add('bg-gray-50/40');
+
+tr.innerHTML = `
+<td class="p-2 text-center font-bold text-gray-400 bg-gray-50/50 border-l">${i}</td>
+<td class="p-2 text-center">
+<input type="number" data-row="${i}" data-field="amount" placeholder="0" class="expense-amount-input w-24 p-1 border rounded text-center focus:border-rose-500 outline-none font-bold text-red-600">
+</td>
+<td class="p-2">
+<input type="text" data-row="${i}" data-field="reason" placeholder="اكتبي سبب الصرف هنا..." class="expense-reason-input w-full p-1 border rounded focus:border-rose-500 outline-none text-gray-700">
+</td>
+`;
+expenseTableBody.appendChild(tr);
+}
+}
+
+// 3. دالة تحميل بيانات المصروفات للسنة المختارة وحساب الإجمالي الكلي للمربع الصغير
+function loadExpenseYearData() {
+const selectedYear = expenseYearSelect.value;
+const amountInputs = document.querySelectorAll('.expense-amount-input');
+const reasonInputs = document.querySelectorAll('.expense-reason-input');
+
+// تفريغ أو تعبئة الخانات بناءً على الذاكرة
+amountInputs.forEach(input => {
+const rowId = input.getAttribute('data-row');
+if (savedExpensesData[selectedYear] && savedExpensesData[selectedYear][rowId] && savedExpensesData[selectedYear][rowId]['amount']) {
+input.value = savedExpensesData[selectedYear][rowId]['amount'];
+} else {
+input.value = '';
+}
+});
+
+reasonInputs.forEach(input => {
+const rowId = input.getAttribute('data-row');
+if (savedExpensesData[selectedYear] && savedExpensesData[selectedYear][rowId] && savedExpensesData[selectedYear][rowId]['reason']) {
+input.value = savedExpensesData[selectedYear][rowId]['reason'];
+} else {
+input.value = '';
+}
+});
+
+calculateGrandTotalExpenses();
+}
+
+// 4. دالة حساب الإجمالي الكلي (الأرشيف + كل المدخلات في السنوات المستقبلية) وعرضه بالمربع الصغير فوراً
+function calculateGrandTotalExpenses() {
+let futureTotal = 0;
+
+// نمر على كل السنوات المحفوظة في الذاكرة ونجمع مبالغها
+Object.keys(savedExpensesData).forEach(year => {
+Object.keys(savedExpensesData[year]).forEach(rowId => {
+const amt = parseFloat(savedExpensesData[year][rowId]['amount']) || 0;
+futureTotal += amt;
+});
+});
+
+const finalGrandTotal = archiveStaticTotal + futureTotal;
+grandTotalExpensesEl.textContent = finalGrandTotal.toLocaleString('en-US') + ' ر.س';
+}
+
+// 5. دالة حفظ مدخلات المصروفات تلقائياً عند الكتابة
+function saveExpenseInput(e) {
+if (!e.target.classList.contains('expense-amount-input') && !e.target.classList.contains('expense-reason-input')) return;
+
+const input = e.target;
+const rowId = input.getAttribute('data-row');
+const field = input.getAttribute('data-field');
+const selectedYear = expenseYearSelect.value;
+const value = input.value;
+
+if (!savedExpensesData[selectedYear]) savedExpensesData[selectedYear] = {};
+if (!savedExpensesData[selectedYear][rowId]) savedExpensesData[selectedYear][rowId] = {};
+
+// حفظ القيمة الحالية
+savedExpensesData[selectedYear][rowId][field] = value;
+
+// تنظيف الكائن إذا أصبح السطر فارغاً تماماً
+if ((savedExpensesData[selectedYear][rowId]['amount'] === undefined || savedExpensesData[selectedYear][rowId]['amount'] === '') &&
+(savedExpensesData[selectedYear][rowId]['reason'] === undefined || savedExpensesData[selectedYear][rowId]['reason'] === '')) {
+delete savedExpensesData[selectedYear][rowId];
+}
+if (Object.keys(savedExpensesData[selectedYear]).length === 0) {
+delete savedExpensesData[selectedYear];
+}
+
+// حفظ التحديث النهائي بجهاز اللاب توب
+localStorage.setItem(storageExpensesKey, JSON.stringify(savedExpensesData));
+
+// تحديث المربع الصغير للإجمالي فوراً عند الكتابة
+calculateGrandTotalExpenses();
+}
+
+// تفعيل الأحداث والربط
+expenseYearSelect.addEventListener('change', loadExpenseYearData);
+expenseTableBody.addEventListener('input', saveExpenseInput);
+
+// تشغيل البداية التلقائية
+generateExpenseRows();
+loadExpenseYearData();
+</script>
+<section id="loans" class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 mb-8 mt-8">
+
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-gray-100">
+<div>
+<h2 class="text-lg font-bold text-amber-600 flex items-center gap-2">🤝 السَّلَف (القروض)</h2>
+<p class="text-xs text-gray-500 mt-1">إدارة أرشيف السلف والسلف المستقبلية حتى عام 2066</p>
+</div>
+
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<label for="loanYearSelect" class="text-xs font-bold text-gray-600">اختر السنة:</label>
+<select id="loanYearSelect" class="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-xl font-bold p-2 focus:ring-2 focus:ring-amber-500 outline-none cursor-pointer">
+</select>
+</div>
+<div class="bg-amber-100 border border-amber-200 rounded-xl p-3 text-center min-w-[140px] shadow-sm">
+<span class="block text-[10px] font-bold text-amber-700 uppercase tracking-wider">إجمالي السلف للسنة</span>
+<span id="loanYearTotal" class="text-xl font-black text-amber-800">0 ر.س</span>
+</div>
+</div>
+</div>
+
+<div id="loanContentContainer">
+</div>
+</section>
+
+</main>
+
+<script>
+const loanYearSelect = document.getElementById('loanYearSelect');
+const loanContentContainer = document.getElementById('loanContentContainer');
+const loanYearTotalEl = document.getElementById('loanYearTotal');
+
+// 1. توليد قائمة السنوات كاملة من 2018 إلى 2066
+for (let year = 2018; year <= 2066; year++) {
+let option = document.createElement('option');
+option.value = year;
+option.textContent = year;
+if(year === 2026) option.selected = true; // جعل 2026 المختارة تلقائياً
+loanYearSelect.appendChild(option);
+}
+
+// مفاتيح الحفظ في ذاكرة الجهاز
+const storageLoansKey = 'SocietyApp_Loans_Data';
+let savedLoansData = JSON.parse(localStorage.getItem(storageLoansKey)) || {};
+
+// بيانات أرشيف سنة 2019 الثابتة
+const archiveLoans2019 = [
+{ id: 1, name: "نورة", amount: 3000 },
+{ id: 2, name: "زهور", amount: 470 },
+{ id: 3, name: "اصايل", amount: 330 },
+{ id: 4, name: "خالد", amount: 850 }
+];
+
+// 2. الدالة الأساسية لتحديث عرض السلف بناءً على السنة المختارة
+function updateLoanSection() {
+const selectedYear = parseInt(loanYearSelect.value);
+loanContentContainer.innerHTML = ''; // تصفية الحاوية
+
+// حالة 1: سنة 2018 أو بين 2020 و 2025 (لا يوجد سلف - لا يظهر جدول)
+if (selectedYear === 2018 || (selectedYear >= 2020 && selectedYear <= 2025)) {
+loanContentContainer.innerHTML = `
+<div class="text-center py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+<p class="text-xs text-gray-400 italic">📂 لا توجد سلف مسجلة في عام ${selectedYear}</p>
+</div>
+`;
+loanYearTotalEl.textContent = '0 ر.س';
+return;
+}
+
+// حالة 2: سنة 2019 (أرشيف ثابت بأربع خانات فقط)
+if (selectedYear === 2019) {
+let tableHTML = `
+<div class="overflow-x-auto rounded-xl border border-gray-200 max-w-2xl mx-auto">
+<table class="w-full text-right border-collapse text-xs bg-white">
+<thead class="bg-slate-800 text-white">
+<tr>
+<th class="p-3 w-16 text-center">الرقم (#)</th>
+<th class="p-3 text-right">الاسم</th>
+<th class="p-3 w-32 text-center">المبلغ (ر.س)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+`;
+
+let total2019 = 0;
+archiveLoans2019.forEach(item => {
+total2019 += item.amount;
+tableHTML += `
+<tr>
+<td class="p-3 text-center font-bold text-gray-400 bg-gray-50 w-16">${item.id}</td>
+<td class="p-3 font-bold text-gray-700">${item.name}</td>
+<td class="p-3 text-center font-bold text-amber-700 bg-amber-50/30">${item.amount} ر.س</td>
+</tr>
+`;
+});
+
+tableHTML += `</tbody></table></div>`;
+loanContentContainer.innerHTML = tableHTML;
+loanYearTotalEl.textContent = total2019.toLocaleString('en-US') + ' ر.س';
+return;
+}
+
+// حالة 3: السنوات من 2026 إلى 2066 (ديناميكية قابلة للتعديل والزيادة والحفظ)
+if (selectedYear >= 2026 && selectedYear <= 2066) {
+// إذا لم تكن هناك صفوف محفوظة لهذه السنة، ننشئ صفاً واحداً كبداية مفرغة
+if (!savedLoansData[selectedYear] || savedLoansData[selectedYear].length === 0) {
+savedLoansData[selectedYear] = [{ name: '', amount: '' }];
+}
+
+let futureTableHTML = `
+<div class="flex justify-end gap-2 mb-3">
+<button onclick="addLoanRow()" class="bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1">➕ إضافة صف سلفة</button>
+</div>
+<div class="overflow-x-auto rounded-xl border border-gray-200 max-w-2xl mx-auto">
+<table class="w-full text-right border-collapse text-xs bg-white">
+<thead class="bg-slate-800 text-white">
+<tr>
+<th class="p-3 w-16 text-center">الرقم (#)</th>
+<th class="p-3 text-right">الاسم</th>
+<th class="p-3 w-36 text-center">المبلغ (ر.س)</th>
+<th class="p-3 w-16 text-center">إجراء</th>
+</tr>
+</thead>
+<tbody id="futureLoanTableBody" class="divide-y divide-gray-100">
+`;
+
+savedLoansData[selectedYear].forEach((row, index) => {
+futureTableHTML += `
+<tr class="loan-row" data-index="${index}">
+<td class="p-3 text-center font-bold text-gray-400 bg-gray-50 w-16">${index + 1}</td>
+<td class="p-2">
+<input type="text" value="${row.name || ''}" oninput="saveLoanData()" placeholder="اكتبي اسم الشخص..." class="loan-name-input w-full p-1 border rounded focus:border-amber-500 outline-none text-gray-700 font-medium">
+</td>
+<td class="p-2">
+<input type="number" value="${row.amount || ''}" oninput="saveLoanData()" placeholder="0" class="loan-amount-input w-full p-1 border rounded text-center focus:border-amber-500 outline-none font-bold text-amber-700">
+</td>
+<td class="p-2 text-center">
+<button onclick="deleteLoanRow(${index})" class="text-red-500 hover:text-red-700 font-bold p-1">❌</button>
+</td>
+</tr>
+`;
+});
+
+futureTableHTML += `</tbody></table></div>`;
+loanContentContainer.innerHTML = futureTableHTML;
+calculateLoanTotal();
+}
+}
+
+// 3. دالة إضافة صف جديد للسلف المستقبلية
+window.addLoanRow = function() {
+const selectedYear = loanYearSelect.value;
+savedLoansData[selectedYear].push({ name: '', amount: '' });
+localStorage.setItem(storageLoansKey, JSON.stringify(savedLoansData));
+updateLoanSection();
+};
+
+// 4. دالة حذف صف معين
+window.deleteLoanRow = function(index) {
+const selectedYear = loanYearSelect.value;
+savedLoansData[selectedYear].splice(index, 1);
+localStorage.setItem(storageLoansKey, JSON.stringify(savedLoansData));
+updateLoanSection();
+};
+
+// 5. دالة حفظ البيانات المكتوبة وحساب الإجمالي فوراً
+window.saveLoanData = function() {
+const selectedYear = loanYearSelect.value;
+const rows = document.querySelectorAll('.loan-row');
+
+savedLoansData[selectedYear] = [];
+
+rows.forEach(row => {
+const index = row.getAttribute('data-index');
+const nameVal = row.querySelector('.loan-name-input').value;
+const amountVal = row.querySelector('.loan-amount-input').value;
+
+savedLoansData[selectedYear].push({
+name: nameVal,
+amount: amountVal
+});
+});
+
+localStorage.setItem(storageLoansKey, JSON.stringify(savedLoansData));
+calculateLoanTotal();
+};
+
+// 6. دالة حساب المجموع الأصفر للسنة الحالية
+function calculateLoanTotal() {
+const selectedYear = loanYearSelect.value;
+let total = 0;
+
+if (savedLoansData[selectedYear]) {
+savedLoansData[selectedYear].forEach(row => {
+total += parseFloat(row.amount) || 0;
+});
+}
+loanYearTotalEl.textContent = total.toLocaleString('en-US') + ' ر.س';
+}
+
+// تفعيل الأحداث والربط عند تغيير السنة
+loanYearSelect.addEventListener('change', updateLoanSection);
+
+// تشغيل تلقائي لعرض البيانات عند الفتح لأول مرة
+window.addEventListener('DOMContentLoaded', updateLoanSection);
+</script>
+
+<section id="investments" class="bg-white p-6 rounded-2xl shadow-sm border border-cyan-100 mb-8 mt-8">
+
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-gray-100">
+<div>
+<h2 class="text-lg font-bold text-cyan-600 flex items-center gap-2">📈 الاستثمار</h2>
+<p class="text-xs text-gray-500 mt-1">إدارة وتتبع المشاريع الاستثمارية والعوائد حتى عام 2066</p>
+</div>
+
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<label for="investYearSelect" class="text-xs font-bold text-gray-600">اختر السنة:</label>
+<select id="investYearSelect" class="bg-cyan-50 border border-cyan-200 text-cyan-900 text-sm rounded-xl font-bold p-2 focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer">
+</select>
+</div>
+<div class="bg-cyan-100 border border-cyan-200 rounded-xl p-3 text-center min-w-[150px] shadow-sm">
+<span class="block text-[10px] font-bold text-cyan-700 uppercase tracking-wider">إجمالي الاستثمارات</span>
+<span id="investYearTotal" class="text-xl font-black text-cyan-800">0 ر.س</span>
+</div>
+</div>
+</div>
+
+<div id="investContentContainer">
+</div>
+</section>
+
+</main>
+
+<script>
+const investYearSelect = document.getElementById('investYearSelect');
+const investContentContainer = document.getElementById('investContentContainer');
+const investYearTotalEl = document.getElementById('investYearTotal');
+
+// 1. توليد قائمة السنوات كاملة من 2018 إلى 2066
+for (let year = 2018; year <= 2066; year++) {
+let option = document.createElement('option');
+option.value = year;
+option.textContent = year;
+if(year === 2026) option.selected = true; // جعل 2026 هي السنة الافتراضية
+investYearSelect.appendChild(option);
+}
+
+// مفاتيح الحفظ في ذاكرة الجهاز
+const storageInvestKey = 'SocietyApp_Invest_Data';
+let savedInvestData = JSON.parse(localStorage.getItem(storageInvestKey)) || {};
+
+// 2. تحديث عرض قسم الاستثمار بناءً على السنة المختارة
+function updateInvestSection() {
+const selectedYear = parseInt(investYearSelect.value);
+investContentContainer.innerHTML = ''; // تصفية الحاوية
+
+// حالة 1: السنوات الأرشيفية من 2018 إلى 2025 (لا توجد استثمارات - لا يظهر جدول)
+if (selectedYear >= 2018 && selectedYear <= 2025) {
+investContentContainer.innerHTML = `
+<div class="text-center py-8 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+<p class="text-xs text-gray-400 italic">📂 لا توجد استثمارات مسجلة في عام ${selectedYear}</p>
+</div>
+`;
+investYearTotalEl.textContent = '0 ر.س';
+return;
+}
+
+// حالة 2: السنوات المستقبلية الديناميكية (2026 - 2066) القابلة للتعديل
+if (selectedYear >= 2026 && selectedYear <= 2066) {
+// إذا لم تكن هناك صفوف محفوظة، ننشئ صفاً فارغاً كبداية
+if (!savedInvestData[selectedYear] || savedInvestData[selectedYear].length === 0) {
+savedInvestData[selectedYear] = [{ amount: '', field: '', return: '' }];
+}
+
+let tableHTML = `
+<div class="flex justify-end gap-2 mb-3">
+<button onclick="addInvestRow()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1">➕ إضافة استثمار جديد</button>
+</div>
+<div class="overflow-x-auto rounded-xl border border-gray-200 max-w-4xl mx-auto">
+<table class="w-full text-right border-collapse text-xs bg-white">
+<thead class="bg-slate-800 text-white">
+<tr>
+<th class="p-3 w-16 text-center">الرقم (#)</th>
+<th class="p-3 w-32 text-center">مبلغ الاستثمار (ر.س)</th>
+<th class="p-3 text-right">مجال الاستثمار</th>
+<th class="p-3 w-40 text-center">العائد</th>
+<th class="p-3 w-16 text-center">إجراء</th>
+</tr>
+</thead>
+<tbody id="futureInvestTableBody" class="divide-y divide-gray-100">
+`;
+
+savedInvestData[selectedYear].forEach((row, index) => {
+tableHTML += `
+<tr class="invest-row" data-index="${index}">
+<td class="p-3 text-center font-bold text-gray-400 bg-gray-50 w-16">${index + 1}</td>
+<td class="p-2">
+<input type="number" value="${row.amount || ''}" oninput="saveInvestData()" placeholder="0" class="invest-amount-input w-full p-1 border rounded text-center focus:border-cyan-500 outline-none font-bold text-cyan-700">
+</td>
+<td class="p-2">
+<input type="text" value="${row.field || ''}" oninput="saveInvestData()" placeholder="مثال: أسهم، تجارة..." class="invest-field-input w-full p-1 border rounded focus:border-cyan-500 outline-none text-gray-700 font-medium">
+</td>
+<td class="p-2">
+<input type="text" value="${row.return || ''}" oninput="saveInvestData()" placeholder="الأرباح أو النسبة..." class="invest-return-input w-full p-1 border rounded text-center focus:border-cyan-500 outline-none text-green-600 font-bold">
+</td>
+<td class="p-2 text-center">
+<button onclick="deleteInvestRow(${index})" class="text-red-500 hover:text-red-700 font-bold p-1">❌</button>
+</td>
+</tr>
+`;
+});
+
+tableHTML += `</tbody></table></div>`;
+investContentContainer.innerHTML = tableHTML;
+calculateInvestTotal();
+}
+}
+
+// 3. إضافة صف استثمار جديد
+window.addInvestRow = function() {
+const selectedYear = investYearSelect.value;
+savedInvestData[selectedYear].push({ amount: '', field: '', return: '' });
+localStorage.setItem(storageInvestKey, JSON.stringify(savedInvestData));
+updateInvestSection();
+};
+
+// 4. حذف صف استثمار
+window.deleteInvestRow = function(index) {
+const selectedYear = investYearSelect.value;
+savedInvestData[selectedYear].splice(index, 1);
+localStorage.setItem(storageInvestKey, JSON.stringify(savedInvestData));
+updateInvestSection();
+};
+
+// 5. حفظ مدخلات الاستثمار تلقائياً وحساب الإجمالي
+window.saveInvestData = function() {
+const selectedYear = investYearSelect.value;
+const rows = document.querySelectorAll('.invest-row');
+
+savedInvestData[selectedYear] = [];
+
+rows.forEach(row => {
+const amtVal = row.querySelector('.invest-amount-input').value;
+const fieldVal = row.querySelector('.invest-field-input').value;
+const returnVal = row.querySelector('.invest-return-input').value;
+
+savedInvestData[selectedYear].push({
+amount: amtVal,
+field: fieldVal,
+return: returnVal
+});
+});
+
+localStorage.setItem(storageInvestKey, JSON.stringify(savedInvestData));
+calculateInvestTotal();
+};
+
+// 6. حساب مجموع المبالغ المستثمرة في المربع الأزرق فوق
+function calculateInvestTotal() {
+const selectedYear = investYearSelect.value;
+let total = 0;
+
+if (savedInvestData[selectedYear]) {
+savedInvestData[selectedYear].forEach(row => {
+total += parseFloat(row.amount) || 0;
+});
+}
+investYearTotalEl.textContent = total.toLocaleString('en-US') + ' ر.س';
+}
+
+// ربط الأحداث عند تغيير السنة ليتحدث الجدول
+investYearSelect.addEventListener('change', updateInvestSection);
+
+// التشغيل التلقائي عند التحميل
+window.addEventListener('DOMContentLoaded', updateInvestSection);
+</script>
+
+
+</body>
+</html>
